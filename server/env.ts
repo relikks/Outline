@@ -818,6 +818,27 @@ export class Environment {
     this.toOptionalString(environment.SEARCH_PROVIDER) ?? "postgres";
 
   /**
+   * Base URL of an external search service used by alternative search
+   * providers (e.g. the "hybrid" provider's semantic backend). Optional; when
+   * unset, hybrid search degrades to PostgreSQL full-text search.
+   */
+  @IsOptional()
+  @IsUrl({ require_tld: false, allow_underscores: true })
+  public SEARCH_PROVIDER_API_URL = this.toOptionalString(
+    environment.SEARCH_PROVIDER_API_URL
+  );
+
+  /**
+   * Ranking mode for the "hybrid" search provider: "fusion" (blend full-text
+   * and semantic results, the default) or "semantic" (order purely by semantic
+   * similarity). Only consulted when SEARCH_PROVIDER is "hybrid".
+   */
+  @IsOptional()
+  @IsIn(["fusion", "semantic"])
+  public SEARCH_HYBRID_MODE =
+    this.toOptionalString(environment.SEARCH_HYBRID_MODE) ?? "fusion";
+
+  /**
    * The product name
    */
   @Public

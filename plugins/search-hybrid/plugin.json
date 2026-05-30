@@ -1,0 +1,6 @@
+{
+  "id": "search-hybrid",
+  "name": "Hybrid Search",
+  "priority": 0,
+  "description": "Hybrid full-text + semantic search. Fuses PostgreSQL tsvector ranking with vector similarity from an external embedding service, while reusing Postgres provider ACL enforcement."
+}
